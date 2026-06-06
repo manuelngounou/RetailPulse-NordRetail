@@ -1,0 +1,115 @@
+table FactSales
+	lineageTag: c8061173-9f60-45a6-b6b4-135e2397ec93
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 226bd9b9-f9ff-4265-a9bb-ee318832772b
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8181acc2-c1d0-4a20-b672-46775dcb17b5
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: string
+		lineageTag: 97e7a91c-f944-4ded-ac58-16e67cdcaa47
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: string
+		lineageTag: 42a4645a-3ad0-4a07-93ee-510c8862b3f1
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: string
+		lineageTag: 091ed0e6-d577-47d6-aa26-de5bb38deb3b
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionKey
+		dataType: string
+		lineageTag: 837a90e3-4f4a-40ba-904e-0c1f406ba726
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 9adae6cf-d1d9-4be4-91a0-2d20ed7d01ba
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: d6727361-3495-453c-be8a-26e6d3b985c0
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	column Cost
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: d9f4072d-3616-4816-8555-d6d1cffc2f9a
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	column Margin
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: a96534c4-fa10-4110-830a-c5b7b85b5f00
+		summarizeBy: sum
+		sourceColumn: Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\HP\Documents\RDN\FactSales.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Utiliser la première ligne pour les en-têtes" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Modifier le type" = Table.TransformColumnTypes(#"Utiliser la première ligne pour les en-têtes",{{"OrderID", Int64.Type}, {"Date", type date}, {"CustomerKey", type text}, {"ProductKey", type text}, {"StoreKey", type text}, {"PromotionKey", type text}, {"Quantity", Int64.Type}, {"Revenue", type text}, {"Cost", type text}, {"Margin", type text}}),
+				    #"Type modifié avec paramètres régionaux" = Table.TransformColumnTypes(#"Modifier le type", {{"Revenue", Currency.Type}}, "en-US"),
+				    #"Type modifié avec paramètres régionaux1" = Table.TransformColumnTypes(#"Type modifié avec paramètres régionaux", {{"Cost", Currency.Type}}, "en-US"),
+				    #"Type modifié avec paramètres régionaux2" = Table.TransformColumnTypes(#"Type modifié avec paramètres régionaux1", {{"Margin", Currency.Type}}, "en-US"),
+				    #"Type modifié avec paramètres régionaux3" = Table.TransformColumnTypes(#"Type modifié avec paramètres régionaux2", {{"Date", type date}}, "en-US")
+				in
+				    #"Type modifié avec paramètres régionaux3"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,54 @@
+table FactInventory
+	lineageTag: da4939ac-cb3f-4fcd-817a-173f1711ea90
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b7e96601-a4ef-437c-abb9-3b3b7cb93340
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductKey
+		dataType: string
+		lineageTag: 3e49b75f-aa3a-4e2e-a3f6-6e359efd1700
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a215028-88e3-49a1-a27a-58fa11d76ff4
+		summarizeBy: sum
+		sourceColumn: StockLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysOfStock
+		dataType: int64
+		formatString: 0
+		lineageTag: e6020a21-82d4-4dfa-8218-eb6553a7960b
+		summarizeBy: sum
+		sourceColumn: DaysOfStock
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactInventory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\HP\Documents\RDN\FactInventory.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"SnapshotDate", type date}, {"ProductKey", type text}, {"StockLevel", Int64.Type}, {"DaysOfStock", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

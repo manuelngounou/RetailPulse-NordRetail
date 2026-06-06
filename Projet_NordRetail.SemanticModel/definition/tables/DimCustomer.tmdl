@@ -1,0 +1,50 @@
+table DimCustomer
+	lineageTag: 3d000aed-13db-4ac7-9ae8-f4c410e108cb
+
+	column CustomerKey
+		dataType: string
+		lineageTag: 069eaaff-5837-4ac0-b09c-1f80a254074a
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: c3e1e85c-0a89-4d53-aff4-01b61c638b7a
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 480cedad-9a2d-45fa-88e5-1e3902cab1f5
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column AcquisitionChannel
+		dataType: string
+		lineageTag: e5682df7-71b7-468c-8920-2ebff17e00ee
+		summarizeBy: none
+		sourceColumn: AcquisitionChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\HP\Documents\RDN\DimCustomer.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Modifier le type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Modifier le type",{{"Column1", "CustomerKey"}, {"Column2", "CustomerName"}, {"Column3", "Segment"}, {"Column4", "AcquisitionChannel"}}),
+				    #"Premières lignes supprimées" = Table.Skip(#"Colonnes renommées",1)
+				in
+				    #"Premières lignes supprimées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

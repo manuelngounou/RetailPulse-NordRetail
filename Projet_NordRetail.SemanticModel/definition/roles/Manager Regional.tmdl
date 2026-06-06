@@ -1,0 +1,14 @@
+role 'Manager Regional'
+	modelPermission: read
+
+	tablePermission DimStore = ```
+			DimStore[Region] = 
+			LOOKUPVALUE(
+			    DimUser[Region],
+			    DimUser[Email],
+			    USERPRINCIPALNAME()
+			)
+			```
+
+	annotation PBI_Id = 7736adb9ab894067a32a76d864fede31
+

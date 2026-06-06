@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Projet_NordRetail"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2b92eee9-fe1a-42d3-96be-15df0bac84f4"
+  }
+}

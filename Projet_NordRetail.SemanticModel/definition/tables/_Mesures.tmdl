@@ -1,0 +1,110 @@
+table _Mesures
+	lineageTag: ea162151-1f96-4942-bf9e-356b6db72661
+
+	measure Revenue = SUM(FactSales[Revenue])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: 01 Sales
+		lineageTag: e27ff1d4-1fd6-440c-adae-54534bf98b01
+
+		changedProperty = IsHidden
+
+	measure 'Quantity Sold' = SUM(FactSales[Quantity])
+		formatString: 0
+		displayFolder: 01 Sales
+		lineageTag: d824c10a-d514-43a9-bf96-a3eecfd411d0
+
+		changedProperty = IsHidden
+
+	measure 'Total Cost' = SUM(FactSales[Cost])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: 01 Sales
+		lineageTag: 82cbc226-8807-4b74-9628-960709bee364
+
+		changedProperty = IsHidden
+
+	measure 'Gross Margin' = [Revenue] - [Total Cost]
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: 05 Finance
+		lineageTag: e6f11a80-a332-441e-a9e6-900c8cf7e380
+
+		changedProperty = IsHidden
+
+	measure 'Gross Margin %' = DIVIDE([Gross Margin], [Revenue])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: 05 Finance
+		lineageTag: 2be509dc-38ea-41c7-8a5e-a310a86e78e9
+
+		changedProperty = IsHidden
+
+	measure 'Revenue YTD' = TOTALYTD([Revenue], 'DimDate'[Date])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: 02 Time Intelligence
+		lineageTag: 0d383ab7-f793-413a-b729-c2d3e11360ba
+
+	measure 'Revenue LY' = CALCULATE([Revenue], SAMEPERIODLASTYEAR('DimDate'[Date]))
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: 02 Time Intelligence
+		lineageTag: f741fd80-5a1e-4616-9a9b-2f81ccd63496
+
+	measure 'Revenue YoY %' =
+			
+			VAR _Evolution = [Revenue] - [Revenue LY]
+			RETURN
+			DIVIDE(_Evolution, [Revenue LY])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: 02 Time Intelligence
+		lineageTag: f460392b-6823-470d-8761-fd3760b2609e
+
+	measure 'Total Customers' = DISTINCTCOUNT(FactSales[CustomerKey])
+		formatString: 0
+		displayFolder: 03 Customers
+		lineageTag: f6e2d238-c374-416e-ba4d-66e2ca369066
+
+	measure 'Average Order Value' = ```
+			
+			DIVIDE(
+			    [Revenue], 
+			    DISTINCTCOUNT(FactSales[OrderID])
+			)
+			```
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		displayFolder: 03 Customers
+		lineageTag: 493255c3-eae3-421e-9637-9f8d72d810aa
+
+	measure 'Sales per Customer' = DIVIDE([Revenue], [Total Customers])
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		displayFolder: 03 Customers
+		lineageTag: bd5f1b4a-818e-4361-8d02-c18c0b4d65b8
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	measure 'Current Stock Level' =
+			
+			CALCULATE(
+			    SUM(FactInventory[StockLevel]),
+			    LASTDATE(FactInventory[SnapshotDate])
+			)
+		formatString: 0
+		displayFolder: 04 Operations
+		lineageTag: 561e5d8c-f7d8-4fe8-8f72-f5965cd48a8a
+
+	measure 'Average Days of Stock' = AVERAGE(FactInventory[DaysOfStock])
+		displayFolder: 04 Operations
+		lineageTag: a017fade-dcbe-48d8-8477-56f56474594c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Colonne 1", type text}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"Colonne 1"})
+				in
+				    #"Colonnes supprimées"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

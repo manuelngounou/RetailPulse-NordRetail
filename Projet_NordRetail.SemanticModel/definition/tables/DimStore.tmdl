@@ -1,0 +1,75 @@
+table DimStore
+	lineageTag: d5c4f5f1-2b09-47d4-bd8d-4e86ddc908b2
+
+	column StoreKey
+		dataType: string
+		lineageTag: 0f33435e-6a29-4e57-bdb6-2cfaa079f368
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		lineageTag: a9328ef2-1280-47aa-8798-3ed1d145bbcd
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 1770bbf2-0bde-47a8-9c42-be3e901f0d04
+		dataCategory: County
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 9896d15d-f6fc-475a-bfec-b581b75c9af9
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreFormat
+		dataType: string
+		lineageTag: 9f7f18a4-9fad-4cfc-b80c-f2a4fdda844f
+		summarizeBy: none
+		sourceColumn: StoreFormat
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpeningDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 27a8b7ad-3d67-4b53-8b4e-2cef9451f98a
+		summarizeBy: none
+		sourceColumn: OpeningDate
+
+		variation Variation
+			isDefault
+			relationship: 09089fee-a6e9-4129-b459-00211e68eeb0
+			defaultHierarchy: LocalDateTable_6a019d0f-60f9-4e22-a3f7-e4cd74281506.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimStore = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\HP\Documents\RDN\DimStore.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"StoreKey", type text}, {"StoreName", type text}, {"Region", type text}, {"Country", type text}, {"StoreFormat", type text}, {"OpeningDate", type date}}),
+				    #"Type modifié avec paramètres régionaux" = Table.TransformColumnTypes(#"Type modifié", {{"OpeningDate", type date}}, "en-US")
+				in
+				    #"Type modifié avec paramètres régionaux"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

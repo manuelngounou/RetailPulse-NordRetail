@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 123.74285294639158,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 156.47714722101409,
+            "y": 752.0264814491378
+          },
+          "nodeIndex": "DimCustomer",
+          "nodeLineageTag": "3d000aed-13db-4ac7-9ae8-f4c410e108cb",
+          "size": {
+            "height": 167.0070605045396,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 160.07432301919783,
+            "y": 303.55973726339545
+          },
+          "nodeIndex": "DimProduct",
+          "nodeLineageTag": "d315a971-009f-4e8d-b2c0-41f004be1b02",
+          "size": {
+            "height": 234.79152739455265,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 769.44184469831555,
+            "y": 154.30518365690634
+          },
+          "nodeIndex": "DimPromotion",
+          "nodeLineageTag": "1fabd1b8-81ff-4618-a57e-c3c31bcd9d25",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1352.0074359476121,
+            "y": 817.95587640374367
+          },
+          "nodeIndex": "DimStore",
+          "nodeLineageTag": "d5c4f5f1-2b09-47d4-bd8d-4e86ddc908b2",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 542.46599329959986,
+            "y": 480.43970868622569
+          },
+          "nodeIndex": "FactInventory",
+          "nodeLineageTag": "da4939ac-cb3f-4fcd-817a-173f1711ea90",
+          "size": {
+            "height": 174.20141210090787,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 936.17985514421787,
+            "y": 560.528152714504
+          },
+          "nodeIndex": "FactSales",
+          "nodeLineageTag": "c8061173-9f60-45a6-b6b4-135e2397ec93",
+          "size": {
+            "height": 335.9717579818423,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1175.5748628968101,
+            "y": 25.987085509563819
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "09db67b7-6e23-4620-b118-aaf0c01db62e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1410.1047917050003,
+            "y": 261.10563054290259
+          },
+          "nodeIndex": "_Mesures",
+          "nodeLineageTag": "ea162151-1f96-4942-bf9e-356b6db72661",
+          "size": {
+            "height": 411.55853074475135,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1544.8219823582181,
+            "y": 60.434131725520587
+          },
+          "nodeIndex": "Time Intelligence Enhancement",
+          "nodeLineageTag": "97efccc8-6465-41bc-96f4-04d8af52e013",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1666.2237207141145,
+            "y": 586.03261246022373
+          },
+          "nodeIndex": "DimUser",
+          "nodeLineageTag": "2589c035-9e01-46a7-a1e0-b37167108083",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 10
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 55.599173134923319,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

@@ -1,0 +1,32 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimCustomer","DimProduct","DimPromotion","DimStore","FactInventory","FactSales","_Mesures","DimUser"]
+
+annotation PBI_ProTooling = ["CalcGroup","DevMode"]
+
+ref table DimCustomer
+ref table DimProduct
+ref table DimPromotion
+ref table DimStore
+ref table DateTableTemplate_b5392172-cc94-4884-ac11-f3b6bd68c269
+ref table LocalDateTable_6a019d0f-60f9-4e22-a3f7-e4cd74281506
+ref table FactInventory
+ref table FactSales
+ref table DimDate
+ref table _Mesures
+ref table 'Time Intelligence Enhancement'
+ref table DimUser
+
+ref role 'Manager Regional'
+
+ref cultureInfo fr-FR
+

@@ -1,0 +1,29 @@
+table 'Time Intelligence Enhancement'
+	lineageTag: 97efccc8-6465-41bc-96f4-04d8af52e013
+
+	calculationGroup
+
+		calculationItem Current = SELECTEDMEASURE()
+
+		calculationItem YTD = TOTALYTD(SELECTEDMEASURE(), 'DimDate'[Date])
+
+		calculationItem LY = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('DimDate'[Date]))
+
+	column 'Time Calculation'
+		dataType: string
+		lineageTag: 2b29d197-83af-4098-a750-302c3814264c
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 38140a2b-fa2b-4848-bbb6-85e004b93082
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

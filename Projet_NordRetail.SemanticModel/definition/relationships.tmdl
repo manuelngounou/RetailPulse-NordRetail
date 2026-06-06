@@ -1,0 +1,37 @@
+relationship 09089fee-a6e9-4129-b459-00211e68eeb0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimStore.OpeningDate
+	toColumn: LocalDateTable_6a019d0f-60f9-4e22-a3f7-e4cd74281506.Date
+
+relationship AutoDetected_31f3aa21-af8e-40c9-8bea-c542925463f6
+	fromColumn: FactInventory.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship AutoDetected_f9980df2-1bc3-46da-bba5-16cd512cd58f
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship AutoDetected_1fe0b64c-12ef-416d-935b-fb768dfc8108
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship AutoDetected_3162c6a1-cc8b-4fbf-86ad-dc95d4558974
+	fromColumn: FactSales.PromotionKey
+	toColumn: DimPromotion.PromotionKey
+
+relationship AutoDetected_c9f52fe5-fce0-4b5b-a2b1-cfb59dacda88
+	fromColumn: FactSales.StoreKey
+	toColumn: DimStore.StoreKey
+
+relationship 02c4e6a9-416b-8d49-378c-bf6d06bc845e
+	fromColumn: FactSales.Date
+	toColumn: DimDate.Date
+
+relationship be9878e0-6d70-5936-bd01-de069aa9f236
+	fromColumn: FactInventory.SnapshotDate
+	toColumn: DimDate.Date
+
+relationship 7e2cfd33-8d25-f4f3-dd7b-ee9c260a193c
+	fromColumn: DimStore.Region
+	toColumn: DimUser.Region
+

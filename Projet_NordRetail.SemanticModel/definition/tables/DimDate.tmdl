@@ -1,0 +1,93 @@
+table DimDate
+	lineageTag: 09db67b7-6e23-4620-b118-aaf0c01db62e
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 6af7c01a-a09e-4cf1-b78d-4620454797d3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fc127ce-2817-463b-b558-b22522f0c65d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		lineageTag: 4aed285c-46b7-4f9c-b3b5-606e85446998
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 058d8864-3282-4274-9c6c-cc6ade70845a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		formatString: 0
+		lineageTag: cae22e84-44bd-4575-9487-f671191e1573
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week]
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: b81c7bbb-4899-44e6-83a3-50a671491100
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month'
+		lineageTag: 66c4625c-e5b1-44b8-854a-bbd897687cf7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 29dcbf44-f492-4f81-af0b-8c9d9f5f153a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR (DATE (2024, 1, 1), DATE (2026, 12, 31)),
+				    "Year", YEAR([Date]),
+				    "Quarter", "Q" & FORMAT ([Date], "Q"),
+				    "Month Number", MONTH([Date]),
+				    "Month", FORMAT ([Date], "MMMM"),
+				    "Year Month", FORMAT([Date], "YYYY-MM"),
+				    "Week", WEEKNUM([Date]),
+				    "Is Weekend", WEEKDAY ([Date], 2) >= 6
+				)
+
+	annotation PBI_Id = 18b091dff28a454b9f55d9842d546738
+

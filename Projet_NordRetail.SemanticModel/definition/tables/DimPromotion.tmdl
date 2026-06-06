@@ -1,0 +1,45 @@
+table DimPromotion
+	lineageTag: 1fabd1b8-81ff-4618-a57e-c3c31bcd9d25
+
+	column PromotionKey
+		dataType: string
+		lineageTag: 7a08faf7-d010-45a7-a9e4-19667601a788
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionName
+		dataType: string
+		lineageTag: 869e5308-745f-4303-9b5b-6b73dc456fb9
+		summarizeBy: none
+		sourceColumn: PromotionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountRate
+		dataType: double
+		lineageTag: 511133db-271f-42f1-9a56-87d01a86d061
+		summarizeBy: none
+		sourceColumn: DiscountRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimPromotion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\HP\Documents\RDN\DimPromotion.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié",{{"Column1", "PromotionKey"}, {"Column2", "PromotionName"}, {"Column3", "DiscountRate"}}),
+				    #"Premières lignes supprimées" = Table.Skip(#"Colonnes renommées",1),
+				    #"Type modifié avec paramètres régionaux" = Table.TransformColumnTypes(#"Premières lignes supprimées", {{"DiscountRate", type number}}, "en-US")
+				in
+				    #"Type modifié avec paramètres régionaux"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
